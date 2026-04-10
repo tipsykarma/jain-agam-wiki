@@ -2,53 +2,59 @@ import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
 
 /**
- * Quartz 4 Configuration
- *
- * See https://quartz.jzhao.xyz/configuration for more information.
+ * Quartz configuration for the Jain Prakrit Agam Wiki
+ * https://quartz.jzhao.xyz/configuration
  */
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "Quartz 4",
+    pageTitle: "Jain Prakrit Agam Wiki",
     pageTitleSuffix: "",
     enableSPA: true,
     enablePopovers: true,
-    analytics: {
-      provider: "plausible",
-    },
+    analytics: null,
     locale: "en-US",
-    baseUrl: "quartz.jzhao.xyz",
-    ignorePatterns: ["private", "templates", ".obsidian"],
+    baseUrl: "tipsykarma.github.io/jain-agam-wiki",
+    ignorePatterns: [
+      "private",
+      "templates",
+      "scripts",
+      ".obsidian",
+      "lemma_map.json",
+      "agam43_normalization.json",
+      "dedup_review.xlsx",
+      "~$*",
+    ],
     defaultDateType: "modified",
     theme: {
       fontOrigin: "googleFonts",
       cdnCaching: true,
       typography: {
-        header: "Schibsted Grotesk",
-        body: "Source Sans Pro",
-        code: "IBM Plex Mono",
+        header: "Noto Serif",
+        body: "Noto Sans",
+        code: "JetBrains Mono",
       },
       colors: {
         lightMode: {
-          light: "#faf8f8",
-          lightgray: "#e5e5e5",
-          gray: "#b8b8b8",
-          darkgray: "#4e4e4e",
-          dark: "#2b2b2b",
-          secondary: "#284b63",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#fff23688",
+          light: "#faf8f5",        // warm parchment
+          lightgray: "#e8e0d4",
+          gray: "#9e9586",
+          darkgray: "#4e4539",
+          dark: "#2b241c",
+          secondary: "#8b4513",     // saddlebrown — warm scholarly accent
+          tertiary: "#c07830",      // amber hover
+          highlight: "rgba(139, 69, 19, 0.10)",
+          textHighlight: "#fff3cd",
         },
         darkMode: {
-          light: "#161618",
-          lightgray: "#393639",
-          gray: "#646464",
-          darkgray: "#d4d4d4",
-          dark: "#ebebec",
-          secondary: "#7b97aa",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#b3aa0288",
+          light: "#1a1612",
+          lightgray: "#2e2820",
+          gray: "#7a7068",
+          darkgray: "#d4ccc0",
+          dark: "#ede8e0",
+          secondary: "#d4a574",     // warm gold
+          tertiary: "#e8c098",
+          highlight: "rgba(212, 165, 116, 0.12)",
+          textHighlight: "#4a3520",
         },
       },
     },
@@ -59,13 +65,7 @@ const config: QuartzConfig = {
       Plugin.CreatedModifiedDate({
         priority: ["frontmatter", "git", "filesystem"],
       }),
-      Plugin.SyntaxHighlighting({
-        theme: {
-          light: "github-light",
-          dark: "github-dark",
-        },
-        keepBackground: false,
-      }),
+      Plugin.SyntaxHighlighting(),
       Plugin.ObsidianFlavoredMarkdown({ enableInHtmlEmbed: false }),
       Plugin.GitHubFlavoredMarkdown(),
       Plugin.TableOfContents(),
@@ -86,10 +86,7 @@ const config: QuartzConfig = {
       }),
       Plugin.Assets(),
       Plugin.Static(),
-      Plugin.Favicon(),
       Plugin.NotFoundPage(),
-      // Comment out CustomOgImages to speed up build time
-      Plugin.CustomOgImages(),
     ],
   },
 }
